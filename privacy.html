@@ -19,6 +19,7 @@
 <h2>1. ข้อมูลที่เราเก็บ</h2>
 <div class="table"><table><thead><tr><th>ข้อมูล</th><th>ใช้ทำอะไร</th><th>ฐานทางกฎหมาย</th></tr></thead><tbody>
 <tr><td>อีเมลและรหัสผ่าน (เก็บรหัสผ่านแบบเข้ารหัสทางเดียว เราอ่านรหัสผ่านของคุณไม่ได้)</td><td>สร้างบัญชีและเข้าสู่ระบบ</td><td>สัญญา</td></tr>
+<tr><td>ข้อมูลจากบริการที่คุณเลือกใช้เข้าสู่ระบบ (ดูข้อ 1.1)</td><td>สร้างบัญชีและเข้าสู่ระบบ</td><td>สัญญา</td></tr>
 <tr><td>วันเกิด</td><td>ยืนยันว่าอายุ 18 ปีขึ้นไป (ผู้อื่นเห็นแค่อายุ)</td><td>สัญญา, หน้าที่ตามกฎหมาย</td></tr>
 <tr><td>โปรไฟล์หาคู่: ชื่อที่แสดง คณะ ประวัติย่อ รูป (สูงสุด 4 รูป) สิ่งที่สนใจ</td><td>แสดงใน Discover และแชท แนะนำคนที่ชอบคล้ายกัน</td><td>สัญญา</td></tr>
 <tr><td>ตัวตนนามแฝง: ชื่อนามแฝง สิ่งที่สนใจ</td><td>Feed ห้องเสียง Topic Spark</td><td>สัญญา</td></tr>
@@ -29,6 +30,15 @@
 <tr><td>โทเคนแจ้งเตือน (เฉพาะเมื่อคุณเปิดการแจ้งเตือน)</td><td>ส่งการแจ้งเตือน</td><td>สัญญา</td></tr>
 <tr><td>เวลายอมรับเอกสารแต่ละฉบับ</td><td>พิสูจน์ความยินยอม</td><td>หน้าที่ตามกฎหมาย</td></tr>
 </tbody></table></div>
+<h3>1.1 เข้าสู่ระบบด้วย Apple, Google, Facebook หรือ LINE</h3>
+<p>ถ้าคุณเลือกเข้าสู่ระบบด้วยบริการเหล่านี้ เราได้รับเพียงข้อมูลที่ใช้ระบุบัญชีของคุณ และไม่ได้รับรหัสผ่าน รายชื่อเพื่อน หรือสิทธิ์โพสต์แทนคุณ</p>
+<div class="table"><table><thead><tr><th>บริการ</th><th>ข้อมูลที่เราได้รับ</th></tr></thead><tbody>
+<tr><td>Apple</td><td>รหัสผู้ใช้ของ Apple อีเมล (หรืออีเมลส่งต่อของ Apple ถ้าคุณเลือกซ่อนอีเมล) และชื่อถ้าคุณเลือกแชร์</td></tr>
+<tr><td>Google</td><td>รหัสผู้ใช้ของ Google อีเมล ชื่อ และลิงก์รูปโปรไฟล์</td></tr>
+<tr><td>Facebook</td><td>รหัสผู้ใช้ของ Facebook สำหรับแอปนี้ อีเมล ชื่อ และลิงก์รูปโปรไฟล์</td></tr>
+<tr><td>LINE</td><td>รหัสผู้ใช้ของ LINE ชื่อที่แสดง และลิงก์รูปโปรไฟล์ (เราไม่ขออีเมลจาก LINE)</td></tr>
+</tbody></table></div>
+<p>ชื่อและรูปจากบริการเหล่านี้ไม่แสดงในแอป โปรไฟล์หาคู่ใช้เฉพาะชื่อและรูปที่คุณกรอกเองในแอป ลบข้อมูลทั้งหมดได้เองที่ โปรไฟล์ → ลบบัญชี (รายละเอียด: nerdgeek67.github.io/lonelydoctor/delete-data.html)</p>
 <p><strong>สิ่งที่เราไม่ทำ</strong></p>
 <ul>
 <li>ไม่บันทึกเสียงในห้องเสียง ระบบตรวจจับความเงียบใช้เพียงสัญญาณ "มีคนพูดอยู่หรือไม่" และไม่วิเคราะห์เนื้อหาเสียง</li>
@@ -43,6 +53,7 @@
 <h2>3. ผู้ให้บริการที่ประมวลผลข้อมูลแทนเรา</h2>
 <div class="table"><table><thead><tr><th>ผู้ให้บริการ</th><th>หน้าที่</th><th>ที่ตั้งเซิร์ฟเวอร์</th></tr></thead><tbody>
 <tr><td>Supabase</td><td>ฐานข้อมูล การเข้าสู่ระบบ ไฟล์รูป อีเมลของระบบ</td><td>สิงคโปร์</td></tr>
+<tr><td>Apple, Google, Meta (Facebook), LY Corporation (LINE)</td><td>ยืนยันตัวตนเมื่อคุณเลือกเข้าสู่ระบบด้วยบริการนั้น</td><td>สหรัฐอเมริกา, ญี่ปุ่น และภูมิภาคอื่นตามผู้ให้บริการ</td></tr>
 <tr><td>LiveKit Cloud</td><td>ส่งเสียงสดในห้องเสียง (ไม่บันทึก) ผ่านเซิร์ฟเวอร์ที่ใกล้คุณที่สุด</td><td>หลายภูมิภาค เช่น อินเดีย สิงคโปร์</td></tr>
 <tr><td>OpenAI (Moderation API)</td><td>ตรวจข้อความที่อาจผิดกฎก่อนเผยแพร่ ไม่ส่งชื่อหรือข้อมูลบัญชี</td><td>สหรัฐอเมริกา</td></tr>
 <tr><td>Expo / Apple Push Notification service</td><td>ส่งการแจ้งเตือน</td><td>สหรัฐอเมริกา</td></tr>
@@ -73,6 +84,7 @@
 <h2>1. What we collect</h2>
 <div class="table"><table><thead><tr><th>Data</th><th>Why</th><th>Legal basis</th></tr></thead><tbody>
 <tr><td>Email and password (the password is stored one-way hashed; we cannot read it)</td><td>Create your account and sign you in</td><td>Contract</td></tr>
+<tr><td>Details from the service you choose to sign in with (see 1.1)</td><td>Create your account and sign you in</td><td>Contract</td></tr>
 <tr><td>Date of birth</td><td>Confirm you are 18+ (others only see your age)</td><td>Contract, legal obligation</td></tr>
 <tr><td>Dating profile: display name, faculty, bio, up to 4 photos, interests</td><td>Show you in Discover and chats; suggest people with similar interests</td><td>Contract</td></tr>
 <tr><td>Anonymous identity: handle, interests</td><td>Feed, voice rooms, Topic Spark</td><td>Contract</td></tr>
@@ -83,6 +95,15 @@
 <tr><td>Push token (only if you turn on notifications)</td><td>Notifications</td><td>Contract</td></tr>
 <tr><td>When you accepted each document</td><td>Proof of consent</td><td>Legal obligation</td></tr>
 </tbody></table></div>
+<h3>1.1 Signing in with Apple, Google, Facebook or LINE</h3>
+<p>If you choose to sign in with one of these services, we receive only what identifies your account. We never receive your password or friends list, and we can't post on your behalf.</p>
+<div class="table"><table><thead><tr><th>Service</th><th>What we receive</th></tr></thead><tbody>
+<tr><td>Apple</td><td>Your Apple user ID, email (or Apple's relay address if you hide it), and your name if you choose to share it</td></tr>
+<tr><td>Google</td><td>Your Google user ID, email, name and profile picture link</td></tr>
+<tr><td>Facebook</td><td>Your app-scoped Facebook user ID, email, name and profile picture link</td></tr>
+<tr><td>LINE</td><td>Your LINE user ID, display name and profile picture link (we don't ask LINE for your email)</td></tr>
+</tbody></table></div>
+<p>Names and pictures from these services are not shown in the app: your dating profile only uses the name and photos you enter in the app. You can delete all your data yourself in Profile → Delete account (details: nerdgeek67.github.io/lonelydoctor/delete-data.html).</p>
 <p><strong>What we don't do</strong></p>
 <ul>
 <li>We never record voice rooms. Quiet detection only uses a "someone is speaking" signal and never analyses what is said.</li>
@@ -97,6 +118,7 @@
 <h2>3. Services that process data for us</h2>
 <div class="table"><table><thead><tr><th>Provider</th><th>Role</th><th>Server location</th></tr></thead><tbody>
 <tr><td>Supabase</td><td>Database, sign-in, photo storage, system emails</td><td>Singapore</td></tr>
+<tr><td>Apple, Google, Meta (Facebook), LY Corporation (LINE)</td><td>Confirm who you are when you choose to sign in with them</td><td>United States, Japan and other regions per provider</td></tr>
 <tr><td>LiveKit Cloud</td><td>Live audio for voice rooms (no recording), through the server nearest you</td><td>Multiple regions, e.g. India, Singapore</td></tr>
 <tr><td>OpenAI (Moderation API)</td><td>Checks text for rule-breaking before it is published; no names or account data are sent</td><td>United States</td></tr>
 <tr><td>Expo / Apple Push Notification service</td><td>Notifications</td><td>United States</td></tr>
